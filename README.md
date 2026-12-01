@@ -14,6 +14,22 @@ This importer supports plain narrative text and static links between passages. I
 
 To reproduce and repair a path with no ending, try the short [waiting-room walkthrough](https://yhqt-code.github.io/hanziva-storygraph/guides/twee.html).
 
+## Check stories in GitHub Actions
+
+Use these steps in a job that checks one `.json`, `.twee` or `.tw` file up to 1 MiB. Set `story` to a path relative to the checkout root.
+
+```yaml
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  with:
+    persist-credentials: false
+- uses: YHQT-code/hanziva-storygraph@action-v0.1.0
+  id: storygraph
+  with:
+    story: stories/arrival.twee
+```
+
+The action uses the same graph checker as the browser. Format errors, broken targets, unreachable passages and trapped branches fail the step and produce annotations. Completed checks expose `valid` and `diagnostics-count`. The action runs on the Node 24 Actions runtime and needs access only to the checked-out story.
+
 ## Try the ferry story
 
 In *One Light Before Dawn*, a ferry stalls in fog. You can reach two endings from the riverside ticket office, and one route leads back through the first scene. From a source checkout, try a complete route with Python 3.11 or later.

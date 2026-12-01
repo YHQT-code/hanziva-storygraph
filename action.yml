@@ -1,0 +1,18 @@
+name: StoryGraph Check
+description: Validate a JSON or static Twee story and annotate broken branches.
+author: HANZIVA Labs
+inputs:
+  story:
+    description: Path to a .json, .twee, or .tw story relative to the checked-out workspace.
+    required: true
+outputs:
+  valid:
+    description: Whether the story passed validation, as true or false.
+  diagnostics-count:
+    description: Total number of reported issues.
+runs:
+  using: node24
+  main: action/index.mjs
+branding:
+  icon: git-branch
+  color: blue
