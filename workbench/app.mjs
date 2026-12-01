@@ -1,8 +1,11 @@
 import { inspectStory } from './checker.mjs';
 import { buildPlayableHtml } from './export.mjs';
+import { parseTwee, tweePassageName } from './twee.mjs';
 
 const source = document.querySelector('#source');
 const sourceLabel = document.querySelector('#source-label');
+const sourceFormat = document.querySelector('#source-format');
+const formatHelp = document.querySelector('#format-help');
 const status = document.querySelector('#status');
 const report = document.querySelector('#report');
 const metrics = document.querySelector('#metrics');
@@ -12,6 +15,8 @@ const sceneSummary = document.querySelector('#scene-summary');
 const sceneList = document.querySelector('#scene-list');
 const brokenButton = document.querySelector('#load-broken');
 const cleanButton = document.querySelector('#load-clean');
+const tweeButton = document.querySelector('#load-twee');
+const sampleButtons = [brokenButton, cleanButton, tweeButton];
 const download = document.querySelector('#download');
 const exportPanel = document.querySelector('#playable-export');
 const exportButton = document.querySelector('#export-html');
@@ -25,7 +30,7 @@ const labels = {
   'missing-start': ['Missing start scene', 'Set the story start to the ID of an existing scene.'],
   unreachable: ['Unreachable scene', 'Connect a choice on a reachable scene to this scene, or remove it.'],
   'no-ending': ['Branch without an ending', 'Add a route from this scene to an ending. Loops are allowed if they have an exit.'],
-  format: ['Story format', 'Check the named field or JSON syntax in the editor.'],
+  format: ['Story format', 'Check the named field or syntax in the editor.'],
 };
 
 let requestNumber = 0;
@@ -57,18 +62,38 @@ function clearReport(message, tone) {
 
 function setSourceLabel(name, sample = null) {
   sourceLabel.textContent = name;
-  brokenButton.setAttribute('aria-pressed', String(sample === brokenButton));
-  cleanButton.setAttribute('aria-pressed', String(sample === cleanButton));
+  for (const button of sampleButtons) button.setAttribute('aria-pressed', String(button === sample));
+}
+
+function setSourceFormat(format) {
+  const isTwee = format === 'twee';
+  sourceFormat.value = format;
+  formatHelp.hidden = !isTwee;
+  source.placeholder = isTwee ? 'Paste Twee 3 passages' : 'Paste StoryGraph v1 JSON';
+  source.setAttribute('aria-describedby', isTwee ? 'privacy source-label format-help' : 'privacy source-label');
+  if (isTwee) sourceFormat.setAttribute('aria-describedby', 'format-help');
+  else sourceFormat.removeAttribute('aria-describedby');
+}
+
+function markEdited(name) {
+  requestNumber += 1;
+  checkButton.disabled = false;
+  setSourceLabel(name);
+  clearReport('Check the current story to refresh the results.');
+}
+
+function sceneName(id) {
+  return sourceFormat.value === 'twee' ? tweePassageName(id) : id;
 }
 
 function sceneView(scene) {
   const card = element('article', '', 'scene');
   card.tabIndex = -1;
-  card.append(element('strong', scene.id), element('p', scene.text));
+  card.append(element('strong', sceneName(scene.id)), element('p', scene.text));
   const targets = element('ol');
   for (const choice of scene.choices) {
     const row = element('li', choice.text + ' → ');
-    row.append(element('code', choice.target));
+    row.append(element('code', sceneName(choice.target)));
     targets.append(row);
   }
   if (scene.ending) card.append(element('p', 'Ending'));
@@ -109,7 +134,7 @@ function renderDiagnostics(diagnostics) {
     const [label, fix] = labels[issue.code];
     item.append(element('strong', label), element('p', issue.message), element('p', fix, 'issue-footer'));
     if (scenes.has(issue.scene) && issue.code !== 'duplicate-scene') {
-      const link = element('button', 'Inspect ' + issue.scene, 'issue-link');
+      const link = element('button', 'Inspect ' + sceneName(issue.scene), 'issue-link');
       link.type = 'button';
       link.addEventListener('click', () => revealScene(issue.scene, issue.choice));
       item.append(link);
@@ -122,7 +147,12 @@ function renderDiagnostics(diagnostics) {
 }
 
 function renderResult(result) {
-  const { story, valid, diagnostics } = result;
+  const { story, valid } = result;
+  const diagnostics = sourceFormat.value === 'twee' ? result.diagnostics.map((issue) => {
+    if (issue.code === 'format') return issue;
+    const message = issue.message.replace(/'([^']+)'/g, (_, id) => JSON.stringify(sceneName(id)));
+    return { ...issue, message };
+  }) : result.diagnostics;
   latest = { valid, diagnostics };
   playableStory = valid ? story : undefined;
   exportPanel.hidden = !playableStory;
@@ -145,7 +175,7 @@ function renderResult(result) {
       cell.append(element('dt', label), element('dd', String(count)));
       metrics.append(cell);
     }
-    sceneSummary.textContent = 'Inspect scenes · Start: ' + story.start;
+    sceneSummary.textContent = 'Inspect scenes · Start: ' + sceneName(story.start);
   }
   renderDiagnostics(diagnostics);
   setStatus(
@@ -158,23 +188,36 @@ function renderResult(result) {
   download.hidden = false;
 }
 
+function inspectTwee(draft) {
+  try {
+    return inspectStory(JSON.stringify(parseTwee(draft)));
+  } catch (error) {
+    return {
+      story: null,
+      valid: false,
+      diagnostics: [{ code: 'format', message: error.message, scene: null, choice: null, target: null }],
+    };
+  }
+}
+
 function validate() {
   if (checkButton.disabled) return;
   const draft = source.value;
   if (!draft.trim()) {
-    clearReport('Paste a story or open a JSON file to begin.', 'bad');
+    clearReport('Paste a story or open a JSON or .twee file to begin.', 'bad');
     return;
   }
   if (draft.length > maxBytes || new TextEncoder().encode(draft).length > maxBytes) {
-    clearReport('Choose story JSON up to 1 MiB.', 'bad');
+    clearReport('Choose a story up to 1 MiB.', 'bad');
     return;
   }
-  renderResult(inspectStory(draft));
+  renderResult(sourceFormat.value === 'twee' ? inspectTwee(draft) : inspectStory(draft));
 }
 
-async function loadSource(path, name, button) {
+async function loadSource(path, name, button, format = 'json') {
   const current = ++requestNumber;
   checkButton.disabled = true;
+  setSourceLabel('Loading example…');
   clearReport('Loading example…');
   try {
     const response = await fetch(new URL(path, import.meta.url));
@@ -183,6 +226,7 @@ async function loadSource(path, name, button) {
     if (current !== requestNumber) return;
     source.value = value;
     source.scrollTop = 0;
+    setSourceFormat(format);
     setSourceLabel(name, button);
     checkButton.disabled = false;
     validate();
@@ -198,18 +242,22 @@ function loadBroken() {
   return loadSource('./broken.json', 'The Missing Signal · 3 intentional issues', brokenButton);
 }
 
+function loadTwee() {
+  return loadSource('./example.twee', 'The Quiet Switchboard', tweeButton, 'twee');
+}
+
 brokenButton.addEventListener('click', loadBroken);
 cleanButton.addEventListener('click', () => {
   void loadSource('../src/storygraph/data/example.json', 'One Light Before Dawn', cleanButton);
 });
+tweeButton.addEventListener('click', loadTwee);
 document.querySelector('#pick-story').addEventListener('click', () => fileInput.click());
 checkButton.addEventListener('click', validate);
 details.addEventListener('toggle', () => { if (details.open) expandScenes(); });
-source.addEventListener('input', () => {
-  requestNumber += 1;
-  checkButton.disabled = false;
-  setSourceLabel('Edited story');
-  clearReport('Story changed. Check the edited JSON.');
+source.addEventListener('input', () => markEdited('Edited story'));
+sourceFormat.addEventListener('change', () => {
+  setSourceFormat(sourceFormat.value);
+  markEdited('Source format changed');
 });
 source.addEventListener('keydown', (event) => {
   if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
@@ -224,7 +272,7 @@ fileInput.addEventListener('change', async () => {
   const current = ++requestNumber;
   if (file.size > maxBytes) {
     checkButton.disabled = false;
-    clearReport('Choose story JSON up to 1 MiB.', 'bad');
+    clearReport('Choose a story up to 1 MiB.', 'bad');
     return;
   }
   checkButton.disabled = true;
@@ -234,13 +282,15 @@ fileInput.addEventListener('change', async () => {
     if (current !== requestNumber) return;
     source.value = value;
     source.scrollTop = 0;
+    if (/\.(?:twee|tw)$/i.test(file.name)) setSourceFormat('twee');
+    else if (/\.json$/i.test(file.name) || file.type === 'application/json') setSourceFormat('json');
     setSourceLabel(file.name);
     checkButton.disabled = false;
     validate();
   } catch {
     if (current !== requestNumber) return;
     checkButton.disabled = false;
-    clearReport('This file could not be read as UTF-8 JSON.', 'bad');
+    clearReport('This file could not be read as UTF-8 text.', 'bad');
   }
 });
 function downloadFile(contents, mime, filename) {
@@ -259,4 +309,4 @@ exportButton.addEventListener('click', () => {
   if (playableStory) downloadFile(buildPlayableHtml(playableStory), 'text/html;charset=utf-8', 'storygraph-player.html');
 });
 
-void loadBroken();
+void (new URLSearchParams(window.location.search).get('example') === 'twee' ? loadTwee() : loadBroken());

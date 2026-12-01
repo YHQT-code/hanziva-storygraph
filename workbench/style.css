@@ -16,7 +16,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); }
 a { color: var(--green); text-underline-offset: 0.25em; }
-button, textarea { font: inherit; }
+button, textarea, select { font: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
@@ -101,6 +101,19 @@ button:disabled { cursor: wait; opacity: 0.6; }
 }
 .panel-head h2, .panel-head label { font-size: 1.08rem; font-weight: 750; margin: 0; }
 .panel-head p { margin: 0.18rem 0 0; font-size: 0.8rem; overflow-wrap: anywhere; color: var(--muted); }
+.editor-head { flex-wrap: wrap; }
+.editor-head > div { min-width: 0; }
+.editor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+.panel-head .format-picker { display: flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; color: var(--muted); }
+.format-picker select {
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding-inline: 0.4rem;
+  background: var(--panel);
+  color: var(--ink);
+}
 textarea, code, kbd { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 textarea {
   display: block;
@@ -120,6 +133,7 @@ textarea {
 textarea:focus-visible { outline-color: #ffc979; outline-offset: -4px; }
 textarea::placeholder { color: #bac7ba; }
 .panel-foot { margin: 0; padding: 0.8rem 1rem; color: var(--muted); font-size: 0.8rem; line-height: 1.55; }
+#format-help:not([hidden]) + #privacy { padding-top: 0; }
 kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0.04em 0.24em; white-space: nowrap; }
 
 .status { margin: 0; padding: 1rem; color: var(--muted); font-weight: 700; }

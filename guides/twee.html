@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find a path with no ending in an exported Twine story. Download a small Twee example, run the check in your browser, then repair its loop.">
+  <link rel="canonical" href="https://yhqt-code.github.io/hanziva-storygraph/guides/twee.html">
+  <meta property="og:title" content="Find a trapped branch in a Twine story · StoryGraph">
+  <meta property="og:description" content="Check a short Twee story for a branch that can never reach its ending, then repair the loop.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yhqt-code.github.io/hanziva-storygraph/guides/twee.html">
+  <title>Find a trapped branch in a Twine story · StoryGraph</title>
+  <style>
+    :root { font: 17px/1.62 system-ui, sans-serif; color: #253239; background: #f8f6ef; }
+    body { margin: 0; padding: min(6vw, 3rem) 1.25rem; }
+    header, main, footer { max-width: 40rem; margin: auto; }
+    h1 { font: 500 clamp(2.5rem, 8vw, 4.4rem)/1.04 Georgia, serif; letter-spacing: -.05em; }
+    h2 { margin: 1.6em 0 .3em; font: 500 1.75rem/1.1 Georgia, serif; }
+    a { color: #34575c; text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid #a14c37; outline-offset: .2em; }
+    nav { display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; }
+    .button { display: inline-block; padding: .65rem .9rem; border-radius: .35rem; background: #253239; color: #fffdf6; text-decoration: none; }
+    pre { white-space: pre-wrap; background: #eeece1; padding: 1rem; border-radius: .35rem; overflow-wrap: anywhere; }
+    footer { margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid #c4c4b9; }
+  </style>
+</head>
+<body>
+  <header><a href="../">HANZIVA StoryGraph</a></header>
+  <main>
+    <h1>Find a trapped branch in a Twine story</h1>
+    <p>A story can have a working ending and still trap readers on another path. In <em>The Waiting Room</em>, the train goes home, but anyone who enters the waiting room can only wait again.</p>
+    <nav aria-label="Try the example">
+      <a class="button" href="waiting-room.twee" download>Download the example Twee file</a>
+      <a href="../workbench/">Open StoryGraph</a>
+    </nav>
+    <h2>Check the story</h2>
+    <p>Open the downloaded <code>.twee</code> file in StoryGraph. The checker finds that <strong>Waiting room</strong> is reachable but has no path to an ending. The <strong>Home</strong> passage still works.</p>
+    <h2>Give readers a way out</h2>
+    <p>Add this choice to the <strong>Waiting room</strong> passage and check again. Readers can now return to the platform and catch the train.</p>
+    <pre><code>[[Return to the platform-&gt;Platform]]</code></pre>
+    <p>After the story passes, download playable HTML. Open it in a browser and take both paths. The file includes every passage and ending.</p>
+    <h2>Use your own Twine story</h2>
+    <p>Export as Twee from Twine's Build menu. The checker reads plain text and static links. It reports unsupported macros and runtime constructs in the input. <a href="https://twinery.org/reference/en/story-library/exporting.html">Twine export guide</a></p>
+  </main>
+  <footer><a href="https://github.com/YHQT-code/hanziva-storygraph">StoryGraph source on GitHub</a></footer>
+</body>
+</html>

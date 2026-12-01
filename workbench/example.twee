@@ -1,0 +1,31 @@
+:: StoryTitle
+The Quiet Switchboard
+
+:: StoryData
+{
+  "ifid": "19D405CC-C646-44BD-A061-D84ED6D5870F",
+  "start": "Listening Room"
+}
+
+:: Listening Room
+Rain taps the station windows. The night train has stopped outside town, and its crew is waiting for a signal. A roof aerial and a backup lamp are still within reach.
+
+[[Climb to the roof->Roof Aerial]]
+[[Check the lamp->Lamp Room]]
+
+:: Roof Aerial
+You turn the aerial toward the tracks and hear the conductor on the radio. One clear signal is enough to guide the train home.
+
+[[Send the signal->A Clear Frequency]]
+
+:: Lamp Room
+The backup battery is warm to the touch. You can carry it to the signal lamp or return to the switchboard to try the aerial.
+
+[[Light the signal->A Light in the Rain]]
+[[Listening Room<-Return to the switchboard]]
+
+:: A Clear Frequency
+The conductor repeats the signal. Then the train rolls into view, its windows bright behind the rain.
+
+:: A Light in the Rain
+The lamp comes on just before the train rounds the bend. Under its light, the conductor steps down and waves.

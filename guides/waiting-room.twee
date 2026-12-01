@@ -1,0 +1,19 @@
+:: StoryTitle
+The Waiting Room
+
+:: StoryData
+{"ifid":"C5AB0CA0-9339-4600-9B28-58C16F7C6B1A","format":"Harlowe","start":"Platform"}
+
+:: Platform
+The last train is at the platform. The station clock still reads eleven.
+
+[[Board the train->Home]]
+[[Look in the waiting room->Waiting room]]
+
+:: Waiting room
+Only the ticking clock breaks the silence.
+
+[[Wait a little longer->Waiting room]]
+
+:: Home
+The train reaches the next town before the rain starts.

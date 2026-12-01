@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f2e8">
-  <meta name="description" content="Check a branching story for missing links, unreachable scenes, and branches without an ending. Paste or open your StoryGraph JSON in this browser.">
+  <meta name="description" content="Check StoryGraph JSON or basic Twee passages for broken links, unreachable scenes, and branches without an ending. Export a playable HTML file in your browser.">
   <title>Story checker · StoryGraph</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
@@ -30,24 +30,34 @@
 
     <div class="toolbar">
       <div class="toolbar-group" aria-label="Example stories" role="group">
-        <button id="load-broken" type="button" class="sample" aria-pressed="true">Broken example</button>
+        <button id="load-broken" type="button" class="sample" aria-pressed="false">Broken example</button>
         <button id="load-clean" type="button" class="sample" aria-pressed="false">Passing example</button>
+        <button id="load-twee" type="button" class="sample" aria-pressed="false">Twee example</button>
       </div>
-      <button id="pick-story" type="button" class="file-button"><span aria-hidden="true">↑</span> Open JSON</button>
-      <input id="story-file" type="file" accept=".json,application/json" hidden>
+      <button id="pick-story" type="button" class="file-button"><span aria-hidden="true">↑</span> Open JSON or .twee</button>
+      <input id="story-file" type="file" accept=".json,.twee,.tw,application/json" hidden>
     </div>
 
     <div class="work-grid">
       <section class="editor panel" aria-labelledby="editor-label">
-        <div class="panel-head">
+        <div class="panel-head editor-head">
           <div>
-            <label id="editor-label" for="source">Story JSON</label>
+            <label id="editor-label" for="source">Story source</label>
             <p id="source-label">Loading broken example…</p>
           </div>
-          <button id="check" type="button" class="primary">Check story <span aria-hidden="true">↵</span></button>
+          <div class="editor-actions">
+            <label class="format-picker" for="source-format">Format
+              <select id="source-format">
+                <option value="json">StoryGraph JSON</option>
+                <option value="twee">Twee 3</option>
+              </select>
+            </label>
+            <button id="check" type="button" class="primary">Check story <span aria-hidden="true">↵</span></button>
+          </div>
         </div>
         <textarea id="source" aria-describedby="privacy source-label" spellcheck="false" autocomplete="off"
           autocapitalize="off" aria-keyshortcuts="Control+Enter Meta+Enter" placeholder="Paste StoryGraph v1 JSON"></textarea>
+        <p id="format-help" class="panel-foot" hidden>Twee import supports plain passages and simple internal links. Twine macros, scripts and story styles are outside this importer.</p>
         <p id="privacy" class="panel-foot">Files and pasted stories stay in this browser. <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>Enter</kbd> to check.</p>
       </section>
 

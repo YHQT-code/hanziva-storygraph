@@ -6,6 +6,14 @@ StoryGraph 用来检查和试玩分支故事。它能定位失效跳转、孤立
 
 [Play the ferry story](https://yhqt-code.github.io/hanziva-storygraph/demo/) · [Open the browser checker](https://yhqt-code.github.io/hanziva-storygraph/workbench/)
 
+## Check an exported Twine story
+
+In Twine, use **Build → Export as Twee**. Open a `.twee` or `.tw` file in the browser checker, or paste the text and select **Twee 3**. You can inspect broken links, unreachable passages and branches without an ending, then export a passing story as a standalone player. [Try the built-in Twee example](https://yhqt-code.github.io/hanziva-storygraph/workbench/?example=twee)
+
+This importer supports plain narrative text and static links between passages. It reports unsupported macros, conditions and runtime code so you can find them in the source. The browser processes the story locally. [Twine export guide](https://twinery.org/reference/en/story-library/exporting.html)
+
+To reproduce and repair a path with no ending, try the short [waiting-room walkthrough](https://yhqt-code.github.io/hanziva-storygraph/guides/twee.html).
+
 ## Try the ferry story
 
 In *One Light Before Dawn*, a ferry stalls in fog. You can reach two endings from the riverside ticket office, and one route leads back through the first scene. From a source checkout, try a complete route with Python 3.11 or later.
