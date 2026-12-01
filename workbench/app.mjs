@@ -22,6 +22,8 @@ const exportPanel = document.querySelector('#playable-export');
 const exportButton = document.querySelector('#export-html');
 const checkButton = document.querySelector('#check');
 const fileInput = document.querySelector('#story-file');
+const dropZone = document.querySelector('#story-drop');
+const importFeedback = document.querySelector('#import-feedback');
 const maxBytes = 1024 * 1024;
 
 const labels = {
@@ -34,6 +36,7 @@ const labels = {
 };
 
 let requestNumber = 0;
+let dragDepth = 0;
 let latest;
 let playableStory;
 let scenes = new Map();
@@ -79,6 +82,7 @@ function markEdited(name) {
   requestNumber += 1;
   checkButton.disabled = false;
   setSourceLabel(name);
+  importFeedback.textContent = '';
   clearReport('Check the current story to refresh the results.');
 }
 
@@ -218,6 +222,7 @@ async function loadSource(path, name, button, format = 'json') {
   const current = ++requestNumber;
   checkButton.disabled = true;
   setSourceLabel('Loading example…');
+  importFeedback.textContent = '';
   clearReport('Loading example…');
   try {
     const response = await fetch(new URL(path, import.meta.url));
@@ -265,11 +270,15 @@ source.addEventListener('keydown', (event) => {
     validate();
   }
 });
-fileInput.addEventListener('change', async () => {
-  const file = fileInput.files[0];
-  fileInput.value = '';
-  if (!file) return;
+function guessFileFormat(file) {
+  if (/\.(?:twee|tw)$/i.test(file.name)) return 'twee';
+  if (/\.json$/i.test(file.name) || file.type === 'application/json') return 'json';
+  return null;
+}
+
+async function importStory(file, format = guessFileFormat(file)) {
   const current = ++requestNumber;
+  importFeedback.textContent = '';
   if (file.size > maxBytes) {
     checkButton.disabled = false;
     clearReport('Choose a story up to 1 MiB.', 'bad');
@@ -282,8 +291,7 @@ fileInput.addEventListener('change', async () => {
     if (current !== requestNumber) return;
     source.value = value;
     source.scrollTop = 0;
-    if (/\.(?:twee|tw)$/i.test(file.name)) setSourceFormat('twee');
-    else if (/\.json$/i.test(file.name) || file.type === 'application/json') setSourceFormat('json');
+    if (format) setSourceFormat(format);
     setSourceLabel(file.name);
     checkButton.disabled = false;
     validate();
@@ -292,7 +300,57 @@ fileInput.addEventListener('change', async () => {
     checkButton.disabled = false;
     clearReport('This file could not be read as UTF-8 text.', 'bad');
   }
+}
+
+fileInput.addEventListener('change', () => {
+  const [file] = fileInput.files;
+  fileInput.value = '';
+  if (file) void importStory(file);
 });
+
+function isFileDrag(event) {
+  return event.dataTransfer?.types.includes('Files') ?? false;
+}
+
+function resetDropZone() {
+  dragDepth = 0;
+  dropZone.removeAttribute('data-dragging');
+}
+
+dropZone.addEventListener('dragenter', (event) => {
+  if (!isFileDrag(event)) return;
+  dragDepth += 1;
+  dropZone.setAttribute('data-dragging', '');
+});
+dropZone.addEventListener('dragleave', () => {
+  if (dragDepth > 0) dragDepth -= 1;
+  if (dragDepth === 0) resetDropZone();
+});
+document.addEventListener('dragover', (event) => {
+  if (!isFileDrag(event)) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = dropZone.contains(event.target) ? 'copy' : 'none';
+});
+document.addEventListener('drop', (event) => {
+  if (!isFileDrag(event)) return;
+  event.preventDefault();
+  resetDropZone();
+  if (!dropZone.contains(event.target)) return;
+  const files = event.dataTransfer.files;
+  if (files.length !== 1) {
+    importFeedback.textContent = 'Drop one file at a time.';
+    return;
+  }
+  const [file] = files;
+  const format = guessFileFormat(file);
+  if (!format) {
+    importFeedback.textContent = 'Drop a .json, .twee, or .tw file.';
+    return;
+  }
+  void importStory(file, format);
+});
+document.addEventListener('dragend', resetDropZone);
+
 function downloadFile(contents, mime, filename) {
   const url = URL.createObjectURL(new Blob([contents], { type: mime }));
   const anchor = element('a');

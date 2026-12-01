@@ -8,7 +8,7 @@ StoryGraph 用来检查和试玩分支故事。它能定位失效跳转、孤立
 
 ## Check an exported Twine story
 
-In Twine, use **Build → Export as Twee**. Open a `.twee` or `.tw` file in the browser checker, or paste the text and select **Twee 3**. You can inspect broken links, unreachable passages and branches without an ending, then export a passing story as a standalone player. [Try the built-in Twee example](https://yhqt-code.github.io/hanziva-storygraph/workbench/?example=twee)
+In Twine, use **Build → Export as Twee**. Drop a `.twee` or `.tw` file in the browser checker, use its file picker, or paste the text and select **Twee 3**. You can inspect broken links, unreachable passages and branches without an ending, then export a passing story as a standalone player. [Try the built-in Twee example](https://yhqt-code.github.io/hanziva-storygraph/workbench/?example=twee)
 
 This importer supports plain narrative text and static links between passages. It reports unsupported macros, conditions and runtime code so you can find them in the source. The browser processes the story locally. [Twine export guide](https://twinery.org/reference/en/story-library/exporting.html)
 
@@ -56,6 +56,8 @@ cd ..
 ```
 
 The check prints `OK: One Light Before Dawn`. The route ends with `Ending: broadcast`. Try `1,1,2` to double back through the ticket office and reach `lantern`.
+
+[Download the offline text edition](https://github.com/YHQT-code/hanziva-storygraph/releases/download/web-v0.3.0/one-light-before-dawn.html) to play both endings from one HTML file.
 
 ### Try it in a browser
 

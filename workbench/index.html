@@ -35,8 +35,12 @@
         <button id="load-clean" type="button" class="sample" aria-pressed="false">Passing example</button>
         <button id="load-twee" type="button" class="sample" aria-pressed="false">Twee example</button>
       </div>
-      <button id="pick-story" type="button" class="file-button"><span aria-hidden="true">↑</span> Open JSON or .twee</button>
-      <input id="story-file" type="file" accept=".json,.twee,.tw,application/json" hidden>
+      <div id="story-drop" class="story-import">
+        <button id="pick-story" type="button" class="file-button" aria-describedby="drop-hint"><span aria-hidden="true">↑</span> Open JSON or .twee</button>
+        <span id="drop-hint">or drop one file here</span>
+        <input id="story-file" type="file" accept=".json,.twee,.tw,application/json" hidden>
+        <p id="import-feedback" role="status"></p>
+      </div>
     </div>
 
     <div class="work-grid">

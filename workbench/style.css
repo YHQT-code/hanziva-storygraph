@@ -83,6 +83,20 @@ button:hover { border-color: var(--green); }
 button:disabled { cursor: wait; opacity: 0.6; }
 .sample[aria-pressed="true"] { background: var(--green-pale); border-color: var(--green); color: var(--green); }
 .file-button span, .primary span { margin-inline: 0.2rem; }
+.story-import {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 0.55rem;
+  padding: 0.3rem 0.55rem 0.3rem 0.3rem;
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+.story-import[data-dragging] { border-color: var(--green); background: var(--green-pale); color: var(--green); }
+#import-feedback { flex-basis: 100%; margin: 0; padding-inline: 0.25rem; color: var(--rust); }
+#import-feedback:not(:empty) { margin-top: 0.35rem; }
 .primary { background: var(--green); color: white; border-color: var(--green); white-space: nowrap; }
 .primary:hover { background: #103c2a; }
 .quiet { background: transparent; color: var(--green); border-color: transparent; }
