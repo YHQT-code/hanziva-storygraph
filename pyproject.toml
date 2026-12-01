@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hanziva-storygraph"
+version = "0.1.0"
+description = "Check and play branching stories from plain JSON."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+classifiers = [
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Topic :: Games/Entertainment",
+]
+
+[project.scripts]
+storygraph = "storygraph.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/storygraph"]

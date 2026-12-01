@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "title": "One Light Before Dawn",
+  "start": "arrival",
+  "scenes": [
+    {
+      "id": "arrival",
+      "text": "The last ferry has stopped where the river washed away the channel markers. From the empty ticket office you can see its windows shining through the fog. The old radio upstairs still has a battery. Beside the door hangs a blue lantern, the signal for a landing at the stone steps.",
+      "choices": [
+        {"text": "Climb to the signal room.", "target": "signal_room"},
+        {"text": "Take the blue lantern down to the steps.", "target": "lantern"}
+      ]
+    },
+    {
+      "id": "signal_room",
+      "text": "A pencilled chart marks the route the ferries used before the channel was dredged. You follow it with a finger. The old approach still curves clear of the shoal. You turn on the radio and hear the captain counting the seconds between depth readings.",
+      "choices": [
+        {"text": "Go back down to the ticket office.", "target": "arrival"},
+        {"text": "Read the old approach to the captain.", "target": "broadcast"}
+      ]
+    },
+    {
+      "id": "broadcast",
+      "text": "The captain repeats each bearing back. The ferry turns into the old approach and reaches the public dock, where umbrellas are already opening. Before you leave, you pin the chart beside the radio and mark the date beneath the pencilled route.",
+      "ending": true
+    },
+    {
+      "id": "lantern",
+      "text": "You hold the lantern low where its colour comes through the fog. The ferry lowers a tender to the stone steps. You help the passengers up to the ticket office, where the first kettle of the morning rattles on its ring.",
+      "ending": true
+    }
+  ]
+}
