@@ -1,0 +1,23 @@
+{
+  "name": "hanziva-storygraph-check",
+  "version": "0.1.0",
+  "description": "Check StoryGraph JSON and static Twine Twee stories for broken or trapped branches.",
+  "license": "MIT",
+  "bin": {
+    "storygraph-check": "cli/check.mjs"
+  },
+  "files": [
+    "cli/check.mjs",
+    "workbench/checker.mjs",
+    "workbench/twee.mjs"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YHQT-code/hanziva-storygraph.git"
+  },
+  "homepage": "https://yhqt-code.github.io/hanziva-storygraph/",
+  "keywords": ["storygraph", "twine", "twee", "interactive-fiction", "validator"]
+}

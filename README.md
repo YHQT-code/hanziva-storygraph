@@ -14,6 +14,16 @@ This importer supports plain narrative text and static links between passages. I
 
 To reproduce and repair a path with no ending, try the short [waiting-room walkthrough](https://yhqt-code.github.io/hanziva-storygraph/guides/twee.html).
 
+## Check a story from a Node terminal
+
+With Node.js 24, use npm to run the validator from its GitHub release asset.
+
+```sh
+npm exec --yes --ignore-scripts --package=https://github.com/YHQT-code/hanziva-storygraph/releases/download/npm-v0.1.0/hanziva-storygraph-check-0.1.0.tgz -- storygraph-check story.twee
+```
+
+The checker reads one UTF-8 `.json`, `.twee` or `.tw` file up to 1 MiB. It writes JSON with `valid` and `diagnostics`. Exit status is `0` for a passing check, `1` for diagnostics and `2` for a usage or file-read error. Twee diagnostics use the original passage names.
+
 ## Check stories in GitHub Actions
 
 Use these steps in a job that checks one `.json`, `.twee` or `.tw` file up to 1 MiB. Set `story` to a path relative to the checkout root.
