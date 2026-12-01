@@ -14,6 +14,12 @@ This importer supports plain narrative text and static links between passages. I
 
 To reproduce and repair a path with no ending, try the short [waiting-room walkthrough](https://yhqt-code.github.io/hanziva-storygraph/guides/twee.html).
 
+## Share a story review
+
+Run a check on StoryGraph JSON or static Twee, then select **Download review HTML**. The standalone report opens offline and works for both passing checks and checks with issues. The default report shows the result and aggregate counts. [Open the browser checker](https://yhqt-code.github.io/hanziva-storygraph/workbench/) · [Download a sample review](https://github.com/YHQT-code/hanziva-storygraph/releases/download/web-v0.4.0/storygraph-review-sample.html)
+
+Select **Include scene names and numbered choices** to help someone reproduce an issue. The report shows the shortest known route from the start to a reachable scene when the checker can determine one. Detailed reports show up to 60 issues and the first 24 route steps per issue. The export keeps the story title, passage prose and choice text private.
+
 ## Check a story from a Node terminal
 
 With Node.js 24, use npm to run the validator from its GitHub release asset.

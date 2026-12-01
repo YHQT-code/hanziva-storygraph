@@ -1,5 +1,6 @@
 import { inspectStory } from './checker.mjs';
 import { buildPlayableHtml } from './export.mjs';
+import { buildReviewHtml } from './review.mjs';
 import { parseTwee, tweePassageName } from './twee.mjs';
 
 const source = document.querySelector('#source');
@@ -18,6 +19,8 @@ const cleanButton = document.querySelector('#load-clean');
 const tweeButton = document.querySelector('#load-twee');
 const sampleButtons = [brokenButton, cleanButton, tweeButton];
 const download = document.querySelector('#download');
+const downloadReview = document.querySelector('#download-review');
+const includeReviewSteps = document.querySelector('#include-review-steps');
 const exportPanel = document.querySelector('#playable-export');
 const exportButton = document.querySelector('#export-html');
 const checkButton = document.querySelector('#check');
@@ -60,6 +63,9 @@ function clearReport(message, tone) {
   playableStory = undefined;
   report.hidden = true;
   download.hidden = true;
+  downloadReview.disabled = true;
+  includeReviewSteps.checked = false;
+  includeReviewSteps.disabled = true;
   setStatus(message, tone);
 }
 
@@ -152,12 +158,17 @@ function renderDiagnostics(diagnostics) {
 
 function renderResult(result) {
   const { story, valid } = result;
-  const diagnostics = sourceFormat.value === 'twee' ? result.diagnostics.map((issue) => {
+  const isTwee = sourceFormat.value === 'twee';
+  const nameForScene = isTwee ? tweePassageName : (id) => id;
+  const diagnostics = isTwee ? result.diagnostics.map((issue) => {
     if (issue.code === 'format') return issue;
-    const message = issue.message.replace(/'([^']+)'/g, (_, id) => JSON.stringify(sceneName(id)));
+    const message = issue.message.replace(/'([^']+)'/g, (_, id) => JSON.stringify(nameForScene(id)));
     return { ...issue, message };
   }) : result.diagnostics;
-  latest = { valid, diagnostics };
+  latest = { result, diagnostics, nameForScene };
+  downloadReview.disabled = false;
+  includeReviewSteps.checked = false;
+  includeReviewSteps.disabled = false;
   playableStory = valid ? story : undefined;
   exportPanel.hidden = !playableStory;
   scenes = new Map((story?.scenes ?? []).map((scene) => [scene.id, scene]));
@@ -361,7 +372,17 @@ function downloadFile(contents, mime, filename) {
 }
 
 download.addEventListener('click', () => {
-  if (latest) downloadFile(JSON.stringify(latest, null, 2) + '\n', 'application/json', 'storygraph-diagnostics.json');
+  if (!latest) return;
+  const { result: { valid }, diagnostics } = latest;
+  downloadFile(JSON.stringify({ valid, diagnostics }, null, 2) + '\n', 'application/json', 'storygraph-diagnostics.json');
+});
+downloadReview.addEventListener('click', () => {
+  if (!latest) return;
+  const html = buildReviewHtml(latest.result, {
+    includeSteps: includeReviewSteps.checked,
+    sceneName: latest.nameForScene,
+  });
+  downloadFile(html, 'text/html;charset=utf-8', 'storygraph-review.html');
 });
 exportButton.addEventListener('click', () => {
   if (playableStory) downloadFile(buildPlayableHtml(playableStory), 'text/html;charset=utf-8', 'storygraph-player.html');
