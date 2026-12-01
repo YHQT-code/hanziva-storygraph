@@ -1,4 +1,5 @@
 import { inspectStory } from './checker.mjs';
+import { buildPlayableHtml } from './export.mjs';
 
 const source = document.querySelector('#source');
 const sourceLabel = document.querySelector('#source-label');
@@ -12,6 +13,9 @@ const sceneList = document.querySelector('#scene-list');
 const brokenButton = document.querySelector('#load-broken');
 const cleanButton = document.querySelector('#load-clean');
 const download = document.querySelector('#download');
+const exportPanel = document.querySelector('#playable-export');
+const exportButton = document.querySelector('#export-html');
+const checkButton = document.querySelector('#check');
 const fileInput = document.querySelector('#story-file');
 const maxBytes = 1024 * 1024;
 
@@ -26,6 +30,7 @@ const labels = {
 
 let requestNumber = 0;
 let latest;
+let playableStory;
 let scenes = new Map();
 let sceneViews = new Map();
 let selectedScene;
@@ -44,6 +49,7 @@ function setStatus(message, tone = '') {
 
 function clearReport(message, tone) {
   latest = undefined;
+  playableStory = undefined;
   report.hidden = true;
   download.hidden = true;
   setStatus(message, tone);
@@ -118,6 +124,8 @@ function renderDiagnostics(diagnostics) {
 function renderResult(result) {
   const { story, valid, diagnostics } = result;
   latest = { valid, diagnostics };
+  playableStory = valid ? story : undefined;
+  exportPanel.hidden = !playableStory;
   scenes = new Map((story?.scenes ?? []).map((scene) => [scene.id, scene]));
   sceneViews = new Map();
   selectedScene = null;
@@ -151,6 +159,7 @@ function renderResult(result) {
 }
 
 function validate() {
+  if (checkButton.disabled) return;
   const draft = source.value;
   if (!draft.trim()) {
     clearReport('Paste a story or open a JSON file to begin.', 'bad');
@@ -165,6 +174,7 @@ function validate() {
 
 async function loadSource(path, name, button) {
   const current = ++requestNumber;
+  checkButton.disabled = true;
   clearReport('Loading example…');
   try {
     const response = await fetch(new URL(path, import.meta.url));
@@ -174,9 +184,11 @@ async function loadSource(path, name, button) {
     source.value = value;
     source.scrollTop = 0;
     setSourceLabel(name, button);
+    checkButton.disabled = false;
     validate();
   } catch {
     if (current !== requestNumber) return;
+    checkButton.disabled = false;
     setSourceLabel('Paste or open a story');
     clearReport('Example could not load. You can still paste or open a story.', 'bad');
   }
@@ -191,10 +203,11 @@ cleanButton.addEventListener('click', () => {
   void loadSource('../src/storygraph/data/example.json', 'One Light Before Dawn', cleanButton);
 });
 document.querySelector('#pick-story').addEventListener('click', () => fileInput.click());
-document.querySelector('#check').addEventListener('click', validate);
+checkButton.addEventListener('click', validate);
 details.addEventListener('toggle', () => { if (details.open) expandScenes(); });
 source.addEventListener('input', () => {
   requestNumber += 1;
+  checkButton.disabled = false;
   setSourceLabel('Edited story');
   clearReport('Story changed. Check the edited JSON.');
 });
@@ -210,29 +223,40 @@ fileInput.addEventListener('change', async () => {
   if (!file) return;
   const current = ++requestNumber;
   if (file.size > maxBytes) {
+    checkButton.disabled = false;
     clearReport('Choose story JSON up to 1 MiB.', 'bad');
     return;
   }
+  checkButton.disabled = true;
+  clearReport('Reading story…');
   try {
     const value = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
     if (current !== requestNumber) return;
     source.value = value;
     source.scrollTop = 0;
     setSourceLabel(file.name);
+    checkButton.disabled = false;
     validate();
   } catch {
     if (current !== requestNumber) return;
+    checkButton.disabled = false;
     clearReport('This file could not be read as UTF-8 JSON.', 'bad');
   }
 });
-download.addEventListener('click', () => {
-  const contents = JSON.stringify(latest, null, 2) + '\n';
-  const url = URL.createObjectURL(new Blob([contents], { type: 'application/json' }));
+function downloadFile(contents, mime, filename) {
+  const url = URL.createObjectURL(new Blob([contents], { type: mime }));
   const anchor = element('a');
   anchor.href = url;
-  anchor.download = 'storygraph-diagnostics.json';
+  anchor.download = filename;
   anchor.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+download.addEventListener('click', () => {
+  if (latest) downloadFile(JSON.stringify(latest, null, 2) + '\n', 'application/json', 'storygraph-diagnostics.json');
+});
+exportButton.addEventListener('click', () => {
+  if (playableStory) downloadFile(buildPlayableHtml(playableStory), 'text/html;charset=utf-8', 'storygraph-player.html');
 });
 
 void loadBroken();
