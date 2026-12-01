@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f2e8">
+  <meta name="description" content="Check a branching story for missing links, unreachable scenes, and branches without an ending. Paste or open your StoryGraph JSON in this browser.">
+  <title>Story checker · StoryGraph</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to checker</a>
+  <header class="masthead frame">
+    <a class="brand" href="../demo/" aria-label="StoryGraph playable story">
+      <span class="mark" aria-hidden="true">↪</span>
+      <span><small>HANZIVA</small>StoryGraph</span>
+    </a>
+    <nav aria-label="StoryGraph">
+      <a href="../demo/">Play the story <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/YHQT-code/hanziva-storygraph">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="frame">
+    <div class="intro">
+      <h1>Story checker</h1>
+      <p>Find broken links, unreachable scenes, and branches with no way to an ending.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-group" aria-label="Example stories" role="group">
+        <button id="load-broken" type="button" class="sample" aria-pressed="true">Broken example</button>
+        <button id="load-clean" type="button" class="sample" aria-pressed="false">Passing example</button>
+      </div>
+      <button id="pick-story" type="button" class="file-button"><span aria-hidden="true">↑</span> Open JSON</button>
+      <input id="story-file" type="file" accept=".json,application/json" hidden>
+    </div>
+
+    <div class="work-grid">
+      <section class="editor panel" aria-labelledby="editor-label">
+        <div class="panel-head">
+          <div>
+            <label id="editor-label" for="source">Story JSON</label>
+            <p id="source-label">Loading broken example…</p>
+          </div>
+          <button id="check" type="button" class="primary">Check story <span aria-hidden="true">↵</span></button>
+        </div>
+        <textarea id="source" aria-describedby="privacy source-label" spellcheck="false" autocomplete="off"
+          autocapitalize="off" aria-keyshortcuts="Control+Enter Meta+Enter" placeholder="Paste StoryGraph v1 JSON"></textarea>
+        <p id="privacy" class="panel-foot">Files and pasted stories stay in this browser. <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>Enter</kbd> to check.</p>
+      </section>
+
+      <section class="results panel" aria-labelledby="results-label">
+        <div class="panel-head">
+          <h2 id="results-label">Results</h2>
+          <button id="download" type="button" class="quiet" hidden>Download JSON</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Loading example…</p>
+        <div id="report" hidden>
+          <dl id="metrics" class="metrics"></dl>
+          <ol id="issues" class="issues" aria-label="Diagnostic list"></ol>
+          <details id="scene-details" class="scenes">
+            <summary id="scene-summary">Scene details</summary>
+            <div id="scene-list"></div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <noscript><p>This checker needs JavaScript to read story files in your browser.</p></noscript>
+  </main>
+</body>
+</html>

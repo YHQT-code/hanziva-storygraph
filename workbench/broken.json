@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "title": "The Missing Signal",
+  "start": "dock",
+  "scenes": [
+    {
+      "id": "dock",
+      "text": "The last boat waits for a signal from shore.",
+      "choices": [
+        { "text": "Raise the lantern.", "target": "safe_harbor" },
+        { "text": "Wait for another signal.", "target": "waiting" },
+        { "text": "Check the watchtower.", "target": "watchtower" }
+      ]
+    },
+    {
+      "id": "waiting",
+      "text": "The fog closes in.",
+      "choices": [
+        { "text": "Keep waiting.", "target": "waiting" }
+      ]
+    },
+    {
+      "id": "safe_harbor",
+      "text": "The captain sees your lantern and brings everyone ashore.",
+      "ending": true
+    },
+    {
+      "id": "boathouse",
+      "text": "The door shuts behind you.",
+      "ending": true
+    }
+  ]
+}
