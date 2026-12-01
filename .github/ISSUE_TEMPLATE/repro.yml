@@ -1,0 +1,41 @@
+name: Reproduce a StoryGraph bug
+description: Report a browser, CLI, or Action issue with a minimal story or repeatable steps.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Use the [built-in Twee example](https://yhqt-code.github.io/hanziva-storygraph/workbench/?example=twee) or a short story you wrote for this report. Remove private story text, identifiers, and logs from any material you share.
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include the StoryGraph release or commit if known, the surface used, and its browser, Python, or runner version.
+      placeholder: Live browser checker, Firefox 140, Ubuntu 24.04
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Name the input format and built-in example if used. List the import or export actions, CLI command, or Action inputs and the shortest sequence of choices needed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the diagnostic code or message, affected passage, or redacted output if available.
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Optional synthetic story
+      description: Paste a minimal JSON or static Twee example written for this report. Use invented passage names and content.

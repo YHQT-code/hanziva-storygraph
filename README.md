@@ -123,6 +123,8 @@ Keep the expected `Ending:` line alongside each route if a test needs to catch a
 
 ## Contribute
 
+Start with a small checker reproduction or an original static Twee fixture you can share publicly. [StoryGraph contribution tasks](https://yhqt-code.github.io/hanziva-labs/contribute/#storygraph) · [Report a reproducible problem](https://github.com/YHQT-code/hanziva-storygraph/issues/new?template=repro.yml)
+
 To report an unexpected result, include the smallest story file that reproduces it, the command you ran, and the result you expected. When proposing a sample story, include a route to each ending and use original material you can share under this project's license.
 
 Run the focused CLI tests from the repository root.
