@@ -26,6 +26,8 @@ From the checkout root, start the local server with `python -m http.server 8000 
 - [Ferry story](http://127.0.0.1:8000/demo/) lets you choose a route, see how it played out, and copy a replay link.
 - [Story checker](http://127.0.0.1:8000/workbench/) shows where a sample story breaks and accepts a JSON file or pasted text for checking in your browser.
 
+After a story passes the checker, select **Download playable HTML** to give readers one file they can open offline. The file contains the entire story, including every ending.
+
 ### Install the CLI
 
 Run `python -m pip install .` from the checkout root. Once installed, run `storygraph play` to play interactively, or `python -m storygraph play` to use the same interpreter as your install. The CLI uses the Python standard library at runtime.
