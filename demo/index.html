@@ -1,13 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://yhqt-code.github.io/hanziva-storygraph/demo/">
-  <meta name="description" content="Choose how to guide a stranded ferry to shore in a short branching story by StoryGraph.">
+  <meta name="description" content="The last ferry is stranded in the fog. Guide it to shore in a free branching story with two endings. Play in your browser or download the offline edition.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="One Light Before Dawn">
-  <meta property="og:description" content="A ferry is waiting in the fog. Play a short branching story by StoryGraph and share the route you take.">
+  <meta property="og:url" content="https://yhqt-code.github.io/hanziva-storygraph/demo/">
+  <meta property="og:site_name" content="StoryGraph">
+  <meta property="og:description" content="The last ferry is stranded in the fog. Choose how to guide it to shore in this short story with two endings.">
   <meta property="og:image" content="https://yhqt-code.github.io/hanziva-storygraph/demo/share.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1086">
@@ -15,8 +17,24 @@
   <meta property="og:image:alt" content="A small ferry glows across a river in the early morning mist.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#e8e8df">
-  <title>One Light Before Dawn · StoryGraph</title>
+  <title>One Light Before Dawn · Interactive fiction by StoryGraph</title>
   <link rel="stylesheet" href="./story.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": "https://yhqt-code.github.io/hanziva-storygraph/demo/#story",
+    "name": "One Light Before Dawn",
+    "url": "https://yhqt-code.github.io/hanziva-storygraph/demo/",
+    "description": "The last ferry is stranded in the fog. Choose how to guide it to shore in this short story with two endings.",
+    "image": "https://yhqt-code.github.io/hanziva-storygraph/demo/share.jpg",
+    "genre": "Interactive fiction",
+    "inLanguage": "en",
+    "datePublished": "2026-12-01",
+    "isAccessibleForFree": true,
+    "license": "https://github.com/YHQT-code/hanziva-storygraph/blob/main/LICENSE"
+  }
+  </script>
   <script type="module" src="./story.js"></script>
 </head>
 <body>
@@ -26,46 +44,62 @@
     </a>
     <a class="source-link" href="https://github.com/YHQT-code/hanziva-storygraph">View source <span aria-hidden="true">↗</span></a>
   </header>
-  <main class="spread">
-    <div class="cover">
-      <img src="./ferry.webp" class="art" alt="">
-      <div class="cover-copy">
-        <p>Interactive fiction</p>
-        <h1>One Light<br>Before Dawn</h1>
+  <main>
+    <div class="spread">
+      <div class="cover">
+        <img src="./ferry.webp" class="art" alt="">
+        <div class="cover-copy">
+          <p class="genre">Interactive fiction</p>
+          <h1>One Light<br> Before Dawn</h1>
+          <p class="premise">The last ferry is stranded in the fog. You decide how to guide it to shore.</p>
+          <a class="play-link" href="#location">Play the story <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
+
+      <section class="story" id="story" aria-labelledby="location">
+        <div class="story-top">
+          <span id="phase">Story</span>
+          <button type="button" class="text-button" id="restart" hidden>Start over</button>
+        </div>
+        <p id="notice" class="notice" role="status" hidden></p>
+        <h2 id="location" tabindex="-1">At the river</h2>
+        <p id="scene-text" class="scene-text">Loading the story…</p>
+        <div id="choices" class="choices"></div>
+        <div id="outcome" class="outcome" hidden>
+          <h3>Your route</h3>
+          <ol id="route" class="route" role="list"></ol>
+          <p id="alternate" class="alternate"></p>
+          <div class="ending-actions">
+            <button type="button" id="copy" class="primary-button">Copy route link</button>
+            <button type="button" id="replay" class="secondary-button">Play again</button>
+          </div>
+          <div id="share-fallback" class="share-fallback" hidden>
+            <label for="share-url">Route link</label>
+            <input id="share-url" readonly type="url">
+          </div>
+          <p id="share-status" class="share-status" role="status"></p>
+        </div>
+        <noscript><p>Enable JavaScript to play, or <a href="../src/storygraph/data/example.json">read the story file</a>.</p></noscript>
+      </section>
     </div>
 
-    <section class="story" aria-labelledby="location">
-      <div class="story-top">
-        <span id="phase">Story</span>
-        <button type="button" class="text-button" id="restart" hidden>Start over</button>
+    <section class="story-notes" aria-labelledby="about-story">
+      <div>
+        <h2 id="about-story">About the story</h2>
+        <p>Choose a route through a short English story with two endings. When you reach one, play again or copy a link for someone else to replay your route.</p>
+        <p lang="zh-CN">雾中，末班渡轮失去了航道标记。由你决定如何引导它靠岸。故事有两个结局。 <a href="#location">试玩英文原版</a></p>
       </div>
-      <p id="notice" class="notice" role="status" hidden></p>
-      <h2 id="location" tabindex="-1">At the river</h2>
-      <p id="scene-text" class="scene-text">Loading the story…</p>
-      <div id="choices" class="choices"></div>
-      <div id="outcome" class="outcome" hidden>
-        <h3>Your route</h3>
-        <ol id="route" class="route" role="list"></ol>
-        <p id="alternate" class="alternate"></p>
-        <div class="ending-actions">
-          <button type="button" id="copy" class="primary-button">Copy route link</button>
-          <button type="button" id="replay" class="secondary-button">Play again</button>
-        </div>
-        <div id="share-fallback" class="share-fallback" hidden>
-          <label for="share-url">Route link</label>
-          <input id="share-url" readonly type="url">
-        </div>
-        <p id="share-status" class="share-status" role="status"></p>
-      </div>
-      <noscript><p>Enable JavaScript to play, or <a href="../src/storygraph/data/example.json">read the story file</a>.</p></noscript>
+      <dl class="story-facts">
+        <div><dt>First released</dt><dd><time datetime="2026-12-01">December 1, 2026</time></dd></div>
+        <div><dt>License</dt><dd><a href="https://github.com/YHQT-code/hanziva-storygraph/blob/main/LICENSE">MIT</a></dd></div>
+        <div><dt>Play offline</dt><dd><a href="https://github.com/YHQT-code/hanziva-storygraph/releases/download/web-v0.3.0/one-light-before-dawn.html">Download the text edition</a></dd></div>
+      </dl>
     </section>
   </main>
   <footer class="footer">
-    <a href="https://github.com/YHQT-code/hanziva-storygraph/releases/download/web-v0.3.0/one-light-before-dawn.html">Download the offline text edition</a>
-    <a href="../workbench/">Open the story checker</a>
     <a href="../src/storygraph/data/example.json">Read the story JSON</a>
-    <a href="https://github.com/YHQT-code/hanziva-storygraph/blob/main/LICENSE">MIT license</a>
+    <a href="../workbench/">Open the story checker</a>
+    <a href="../guides/twee.html">Find a trapped branch in a Twine story</a>
   </footer>
 </body>
 </html>
