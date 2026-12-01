@@ -40,6 +40,10 @@ Use these steps in a job that checks one `.json`, `.twee` or `.tw` file up to 1 
 
 The action uses the same graph checker as the browser. Format errors, broken targets, unreachable passages and trapped branches fail the step and produce annotations. Completed checks expose `valid` and `diagnostics-count`. The action runs on the Node 24 Actions runtime and needs access only to the checked-out story.
 
+## Check stories from an MCP client
+
+Call `storygraph_check` with StoryGraph JSON or static Twee text up to 256 KiB. Twee diagnostics use the original passage names. [HANZIVA Checks MCP setup](https://github.com/YHQT-code/hanziva-checks-mcp)
+
 ## Try the ferry story
 
 In *One Light Before Dawn*, a ferry stalls in fog. You can reach two endings from the riverside ticket office, and one route leads back through the first scene. From a source checkout, try a complete route with Python 3.11 or later.
