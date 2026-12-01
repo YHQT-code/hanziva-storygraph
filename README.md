@@ -4,6 +4,8 @@
 
 StoryGraph 用来检查和试玩分支故事。它能定位失效跳转、孤立场景和走不到结局的分支。按编号重放路线，可以把关键结局纳入自动检查。
 
+[Play the ferry story](https://yhqt-code.github.io/hanziva-storygraph/demo/) · [Open the browser checker](https://yhqt-code.github.io/hanziva-storygraph/workbench/)
+
 ## Try the ferry story
 
 In *One Light Before Dawn*, a ferry stalls in fog. You can reach two endings from the riverside ticket office, and one route leads back through the first scene. From a source checkout, try a complete route with Python 3.11 or later.

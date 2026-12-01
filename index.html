@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play a branching story, share your route, and check your own story for broken choices or paths with no ending.">
+  <meta property="og:title" content="StoryGraph · Play and check branching stories">
+  <meta property="og:description" content="A ferry is stuck in the fog. Two routes can bring it home. Play both, then check your own branching story.">
+  <meta property="og:image" content="https://yhqt-code.github.io/hanziva-storygraph/demo/share.jpg">
+  <meta property="og:image:alt" content="A small ferry glows across a river in the early morning mist.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>StoryGraph · Play and check branching stories</title>
+  <style>
+    :root { color-scheme: light; font: 17px/1.55 system-ui, sans-serif; background: #eae8de; color: #1c2d2b; }
+    body { margin: 0; padding: clamp(1.25rem, 5vw, 4rem); }
+    main { max-width: 48rem; margin: 5vh auto; }
+    h1 { font: 500 clamp(3rem, 12vw, 7rem)/1 Georgia, serif; margin: .24em 0; letter-spacing: -.065em; }
+    p { max-width: 36rem; }
+    .brand { font-size: .75rem; letter-spacing: .15em; font-weight: 760; }
+    nav { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2rem 0; }
+    a { color: inherit; text-underline-offset: .22em; }
+    nav a { border: 1px solid #1c2d2b; border-radius: 0.25rem; padding: .65rem .9rem; text-decoration: none; }
+    nav a:first-child { background: #1c2d2b; color: #fffef6; }
+    a:focus-visible { outline: 3px solid #a4512a; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">HANZIVA LABS</div>
+    <h1>StoryGraph</h1>
+    <p>A ferry is stranded in the fog. Pick a route to bring it home, then see how the choices lead to two endings.</p>
+    <nav aria-label="StoryGraph tools">
+      <a href="demo/">Play One Light Before Dawn</a>
+      <a href="workbench/">Check a branching story</a>
+    </nav>
+    <a href="https://github.com/YHQT-code/hanziva-storygraph">Source code on GitHub</a>
+  </main>
+</body>
+</html>
